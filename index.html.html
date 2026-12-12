@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة TIMSS الصف الثامن — أ. عرين أبو صباح | مديرية تربية نابلس</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --secondary: #0d9488;
+      --accent: #f97316;
+      --pink: #ec4899;
+      --bg: #fdf4ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Tahoma, Arial, sans-serif; }
+    body {
+      background: linear-gradient(135deg, #fdf2f8 0%, #eef2ff 50%, #f0fdfa 100%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: linear-gradient(120deg, #4f46e5 0%, #7c3aed 45%, #ec4899 100%);
+      color: #fff;
+      padding: 18px 24px;
+      box-shadow: 0 6px 20px rgba(79, 70, 229, 0.22);
+    }
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .nav-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12); }
+    .btn:active { transform: scale(0.98); }
+    .btn-white { background: #ffffff; color: #4f46e5; }
+    .btn-outline { background: rgba(255, 255, 255, 0.18); color: #fff; border: 1px solid rgba(255, 255, 255, 0.45); }
+    .btn-primary { background: linear-gradient(135deg, #4f46e5, #6366f1); color: #fff; }
+    .btn-secondary { background: linear-gradient(135deg, #0d9488, #14b8a6); color: #fff; }
+    .btn-accent { background: linear-gradient(135deg, #f97316, #fbbf24); color: #fff; }
+    .btn-pink { background: linear-gradient(135deg, #db2777, #f43f5e); color: #fff; }
+    .btn-ghost { background: #f1f5f9; color: #1e293b; }
+    .btn-danger { background: #fee2e2; color: #dc2626; padding: 6px 12px; font-size: 0.85rem; }
+
+    main { max-width: 1140px; width: 100%; margin: 24px auto; padding: 0 16px; flex: 1; }
+    .page-view { display: none; }
+    .page-view.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid #e9d5ff;
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 24px rgba(79, 70, 229, 0.06);
+    }
+    .hero-card {
+      background: linear-gradient(135deg, #ffffff 0%, #f5f3ff 60%, #fdf2f8 100%);
+      border: 2px solid #ddd6fe;
+    }
+    .math-card {
+      background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);
+      border-top: 5px solid #4f46e5;
+    }
+    .sci-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%);
+      border-top: 5px solid #0d9488;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+    @media (max-width: 600px) { .stats-grid { grid-template-columns: 1fr; } }
+
+    .stat-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    .stat-box:nth-child(1) { border-bottom: 4px solid #4f46e5; }
+    .stat-box:nth-child(2) { border-bottom: 4px solid #ec4899; }
+    .stat-box:nth-child(3) { border-bottom: 4px solid #0d9488; }
+    .stat-num { font-size: 1.9rem; font-weight: 800; color: #4f46e5; }
+    .stat-box:nth-child(2) .stat-num { color: #db2777; }
+    .stat-box:nth-child(3) .stat-num { color: #0d9488; }
+
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-weight: 700; margin-bottom: 6px; font-size: 0.92rem; color: #1e293b; }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #fff;
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+
+    .option-item {
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 13px 16px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #fff;
+      transition: 0.15s;
+    }
+    .option-item:hover { background: #f8fafc; border-color: #a5b4fc; }
+    .option-item.chosen { border-color: #4f46e5; background: #eef2ff; color: #312e81; }
+    .opt-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .option-item.chosen .opt-badge { background: linear-gradient(135deg, #4f46e5, #ec4899); color: #fff; }
+
+    .badge {
+      display: inline-block;
+      background: #e0e7ff;
+      color: #3730a3;
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .badge-teal { background: #ccfbf1; color: #0f766e; }
+    .badge-pink { background: #fce7f3; color: #be185d; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { padding: 11px; border-bottom: 1px solid #e2e8f0; text-align: right; font-size: 0.9rem; }
+    th { background: #f5f3ff; color: #312e81; font-weight: 800; }
+
+    footer {
+      text-align: center;
+      padding: 18px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      background: rgba(255, 255, 255, 0.9);
+      border-top: 1px solid #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <h2 style="font-size:1.25rem;">منصة TIMSS التفاعلية — علوم ورياضيات</h2>
+      <div style="font-size:0.86rem; color:#fce7f3;">إعداد وإشراف: أ. عرين أبو صباح — مشرفة تكنولوجيا | مديرية تربية نابلس</div>
+    </div>
+    <div class="nav-btns">
+      <button type="button" class="btn btn-outline" id="btnNavHome">الرئيسية</button>
+      <button type="button" class="btn btn-white" id="btnNavStudent">بوابة الطالب</button>
+      <button type="button" class="btn btn-outline" id="btnNavTeacher">بوابة المعلم</button>
+      <button type="button" class="btn btn-accent" id="btnNavShare">نسخ الرابط</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- 1. الرئيسية -->
+  <div id="viewHome" class="page-view active">
+    <div class="card hero-card">
+      <span class="badge badge-pink">مديرية تربية نابلس • اختبارات TIMSS للصف الثامن</span>
+      <h1 style="color:#312e81; margin-bottom:10px; font-size:1.65rem;">منصة اختبارات TIMSS للصف الثامن في الرياضيات والعلوم</h1>
+      <p style="color:var(--muted); margin-bottom:18px;">
+        منصة تفاعلية سهلة وملونة تربط بين <strong>الطالب</strong> و<strong>المعلم</strong>: يدخل الطالب اسمه وشعبته ومدرستك ليختبر قدراته في 10 أسئلة رياضيات و10 أسئلة علوم، ويضيف المعلم الأسئلة سؤالاً بسؤال أو يرفع ملف أسئلة جاهز دفعة واحدة مع متابعة المدارس والنتائج مباشرة.
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <button type="button" class="btn btn-primary" id="btnHeroStudent">دخول الطالب للاختبار</button>
+        <button type="button" class="btn btn-pink" id="btnHeroTeacher">دخول المعلم وإضافة الأسئلة</button>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card math-card">
+        <span class="badge" id="mathCountLabel">10 أسئلة جاهزة</span>
+        <h3 style="margin-bottom:8px; color:#1e3a8a;">اختبارات الرياضيات — TIMSS</h3>
+        <p style="color:var(--muted); margin-bottom:16px;">مسائل التفكير الرياضي، الأعداد والنسب والكسور، الجبر والمعادلات، والهندسة والقياس للصف الثامن.</p>
+        <button type="button" class="btn btn-primary" style="width:100%;" id="btnStartMath">ابدأ اختبار الرياضيات</button>
+      </div>
+      <div class="card sci-card">
+        <span class="badge badge-teal" id="sciCountLabel">10 أسئلة جاهزة</span>
+        <h3 style="margin-bottom:8px; color:#0f766e;">اختبارات العلوم — TIMSS</h3>
+        <p style="color:var(--muted); margin-bottom:16px;">أسئلة الاستقصاء العلمي والبيولوجيا والفيزياء والكيمياء وعلوم الأرض والبيئة للصف الثامن.</p>
+        <button type="button" class="btn btn-secondary" style="width:100%;" id="btnStartSci">ابدأ اختبار العلوم</button>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-num" id="statTotalQ">20</div><div>إجمالي الأسئلة</div></div>
+      <div class="stat-box"><div class="stat-num" id="statSchools">0</div><div>المدارس المشاركة</div></div>
+      <div class="stat-box"><div class="stat-num" id="statSubmissions">0</div><div>إجابات الطلاب المسجلة</div></div>
+    </div>
+  </div>
+
+  <!-- 2. بوابة الطالب -->
+  <div id="viewStudent" class="page-view">
+    <div class="card" style="max-width:640px; margin:0 auto;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <span class="badge" style="margin:0;">بوابة الطالب • الصف الثامن</span>
+        <button type="button" class="btn btn-ghost" id="btnBackFromStudent">الرئيسية</button>
+      </div>
+      <h2 style="margin-bottom:8px; color:#312e81;">سجّل بياناتك وابدأ الاختبار</h2>
+      <p style="color:var(--muted); margin-bottom:16px;">اكتب اسمك وشعبتك ومدرستك لتظهر إجاباتك ونتيجتك في سجل المعلم.</p>
+      <div class="form-group"><label>اسم الطالب / الطالبة *</label><input type="text" id="inputStName" placeholder="مثال: سارة أحمد محمود" /></div>
+      <div class="form-group"><label>الشعبة *</label><input type="text" id="inputStSec" placeholder="مثال: الثامن أ" /></div>
+      <div class="form-group"><label>المدرسة *</label><input type="text" id="inputStSchool" placeholder="مثال: مدرسة نابلس الأساسية" /></div>
+      <div class="form-group">
+        <label>اختر مادة اختبار TIMSS *</label>
+        <select id="inputStSubj">
+          <option value="الرياضيات">الرياضيات</option>
+          <option value="العلوم">العلوم</option>
+        </select>
+      </div>
+      <button type="button" class="btn btn-primary" style="width:100%; padding:13px;" id="btnBeginQuiz">ابدأ الاختبار الآن</button>
+    </div>
+  </div>
+
+  <!-- 3. شاشة الأسئلة -->
+  <div id="viewQuiz" class="page-view">
+    <div class="card" style="max-width:760px; margin:0 auto;">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:12px; margin-bottom:16px;">
+        <strong id="quizHeaderInfo" style="color:#4f46e5;">السؤال 1</strong>
+        <span id="quizTimer" style="background:#ffedd5; color:#c2410c; padding:4px 12px; border-radius:99px; font-weight:800;">00:00</span>
+      </div>
+      <h3 id="quizQuestionText" style="margin-bottom:18px; font-size:1.15rem;"></h3>
+      <div id="quizOptionsBox"></div>
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:20px;">
+        <button type="button" class="btn btn-ghost" id="btnPrevQ">السؤال السابق</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="btnNextQ">السؤال التالي</button>
+          <button type="button" class="btn btn-secondary" id="btnSubmitQuiz">تسليم الإجابات وعرض النتيجة</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. شاشة النتيجة -->
+  <div id="viewResult" class="page-view">
+    <div class="card" style="max-width:780px; margin:0 auto; text-align:center;">
+      <div style="font-size:0.88rem; color:#4f46e5; font-weight:700;">مديرية تربية نابلس • إشراف: أ. عرين أبو صباح</div>
+      <h2 style="margin:6px 0;">نتيجة الاختبار</h2>
+      <p id="resStudentMeta" style="color:var(--muted); margin-bottom:12px;"></p>
+      <div style="font-size:2.2rem; font-weight:800; color:#0d9488; margin:12px 0;" id="resScoreBig">0 / 0</div>
+      <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:20px;">
+        <button type="button" class="btn btn-primary" id="btnNewTest">اختبار جديد</button>
+        <button type="button" class="btn btn-secondary" id="btnViewTeacherLog">عرض في سجل المعلم</button>
+      </div>
+      <h3 style="text-align:right; margin-bottom:12px;">مراجعة الإجابات والشرح:</h3>
+      <div id="resReviewList" style="text-align:right;"></div>
+    </div>
+  </div>
+
+  <!-- 5. بوابة المعلم -->
+  <div id="viewTeacher" class="page-view">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <div>
+          <span class="badge badge-pink" style="margin:0;">بوابة المعلم • إدارة الأسئلة ومتابعة المدارس</span>
+          <h2 style="margin-top:6px; color:#312e81;">إضافة أسئلة TIMSS ومتابعة إجابات الطلاب</h2>
+        </div>
+        <button type="button" class="btn btn-ghost" id="btnBackFromTeacher">الرئيسية</button>
+      </div>
+
+      <div class="grid-2">
+        <!-- إضافة سؤال فردي -->
+        <div style="border:1.5px solid #e0e7ff; background:#fafaff; border-radius:14px; padding:18px;">
+          <h3 style="margin-bottom:10px; color:#3730a3;">إضافة سؤال جديد</h3>
+          <div class="form-group">
+            <label>المادة *</label>
+            <select id="tSubj">
+              <option value="الرياضيات">الرياضيات</option>
+              <option value="العلوم">العلوم</option>
+            </select>
+          </div>
+          <div class="form-group"><label>نص السؤال *</label><input type="text" id="tText" placeholder="اكتب السؤال هنا..." /></div>
+          <div class="form-group"><input type="text" id="tOpt0" placeholder="الخيار الأول (أ)" /></div>
+          <div class="form-group"><input type="text" id="tOpt1" placeholder="الخيار الثاني (ب)" /></div>
+          <div class="form-group"><input type="text" id="tOpt2" placeholder="الخيار الثالث (ج)" /></div>
+          <div class="form-group"><input type="text" id="tOpt3" placeholder="الخيار الرابع (د)" /></div>
+          <div class="form-group">
+            <label>الإجابة الصحيحة *</label>
+            <select id="tCorr">
+              <option value="0">الخيار الأول (أ)</option>
+              <option value="1">الخيار الثاني (ب)</option>
+              <option value="2">الخيار الثالث (ج)</option>
+              <option value="3">الخيار الرابع (د)</option>
+            </select>
+          </div>
+          <div class="form-group"><input type="text" id="tExp" placeholder="شرح الإجابة (اختياري)" /></div>
+          <button type="button" class="btn btn-primary" style="width:100%;" id="btnAddQuestion">إضافة السؤال إلى بنك الأسئلة</button>
+        </div>
+
+        <!-- استيراد دفعة واحدة أو عبر ملف -->
+        <div style="border:1.5px solid #ccfbf1; background:#f7fdfc; border-radius:14px; padding:18px;">
+          <h3 style="margin-bottom:10px; color:#0f766e;">رفع أسئلة عبر ملف أو دفعة واحدة (CSV)</h3>
+          <p style="font-size:0.88rem; color:var(--muted); margin-bottom:10px;">
+            يمكنك اختيار ملف CSV/TXT أو لصق الأسئلة مباشرة، كل سطر بالترتيب:<br />
+            <strong>السؤال, الخيار1, الخيار2, الخيار3, الخيار4, رقم الصحيح (1-4), الشرح</strong>
+          </p>
+          <div class="form-group">
+            <label>المادة المستهدفة</label>
+            <select id="tBulkSubj">
+              <option value="الرياضيات">الرياضيات</option>
+              <option value="العلوم">العلوم</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>اختيار ملف الأسئلة (CSV / TXT)</label>
+            <input type="file" id="tBulkFile" accept=".csv,.txt" />
+          </div>
+          <div class="form-group">
+            <textarea id="tBulkText" rows="6" placeholder="مثال:&#10;ما ناتج 7 × 8 ؟, 48, 54, 56, 64, 3, حاصل ضرب 7 في 8 يساوي 56"></textarea>
+          </div>
+          <button type="button" class="btn btn-secondary" style="width:100%;" id="btnImportBulk">استيراد الأسئلة دفعة واحدة</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- بنك الأسئلة -->
+    <div class="card">
+      <h3 style="margin-bottom:12px;">بنك الأسئلة الحالي (<span id="bankTotalLabel">20</span>)</h3>
+      <div id="bankListContainer"></div>
+    </div>
+
+    <!-- سجل النتائج -->
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <h3>سجل المدارس المشاركة وإجابات الطلاب</h3>
+        <button type="button" class="btn btn-secondary" id="btnExportCSV">تصدير النتائج (Excel / CSV)</button>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>اسم الطالب</th>
+              <th>الشعبة</th>
+              <th>المدرسة</th>
+              <th>المادة</th>
+              <th>الدرجة</th>
+              <th>النسبة</th>
+              <th>الوقت</th>
+            </tr>
+          </thead>
+          <tbody id="resultsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  أ. عرين أبو صباح — مشرفة تكنولوجيا • مديرية تربية نابلس<br />
+  منصة اختبارات TIMSS للصف الثامن (الرياضيات والعلوم)
+</footer>
+
+<script>
+window.onload = function() {
+  var initialQuestions = [
+    { id: 1, subject: "الرياضيات", text: "في صف يضم 24 طالباً، نسبة عدد الطلاب الذين يفضلون الرياضيات إلى إجمالي طلاب الصف هي 3 : 8. ما عدد الطلاب الذين يفضلون الرياضيات؟", options: ["6 طلاب", "8 طلاب", "9 طلاب", "12 طالباً"], correct: 2, exp: "(3 ÷ 8) × 24 = 9 طلاب" },
+    { id: 2, subject: "الرياضيات", text: "إذا كان 3س + 5 = 20، فما قيمة المقدار الجبري 2س − 1 ؟", options: ["5", "9", "10", "11"], correct: 1, exp: "3س = 15 إذن س = 5، وبالتعويض 2(5) − 1 = 9" },
+    { id: 3, subject: "الرياضيات", text: "مستطيل طوله 12 سم وعرضه 8 سم. إذا زاد طوله بمقدار 25% وبقي عرضه ثابتاً، فكم تصبح مساحته الجديدة؟", options: ["96 سم²", "108 سم²", "120 سم²", "144 سم²"], correct: 2, exp: "الطول الجديد = 15 سم، المساحة = 15 × 8 = 120 سم²" },
+    { id: 4, subject: "الرياضيات", text: "مجموع قياسات الزوايا الداخلية لمضلع سداسي منتظم يساوي:", options: ["360°", "540°", "720°", "900°"], correct: 2, exp: "(6 − 2) × 180° = 720°" },
+    { id: 5, subject: "الرياضيات", text: "أي من الكسور العشرية الآتية هو الأكبر قيمة؟", options: ["0.45", "0.405", "0.5", "0.49"], correct: 2, exp: "0.5 أكبر من 0.49 و0.45 و0.405" },
+    { id: 6, subject: "الرياضيات", text: "إذا كان ثمن 5 دفاتر 15 ديناراً، فما ثمن 8 دفاتر من النوع نفسه؟", options: ["20 ديناراً", "24 ديناراً", "25 ديناراً", "30 ديناراً"], correct: 1, exp: "ثمن الدفتر الواحد = 3 دنانير، إذن 8 دفاتر = 24 ديناراً" },
+    { id: 7, subject: "الرياضيات", text: "ما قيمة (−4) × (−3) + 6 ؟", options: ["−6", "6", "18", "−18"], correct: 2, exp: "(−4) × (−3) = 12، ثم 12 + 6 = 18" },
+    { id: 8, subject: "الرياضيات", text: "في مثلث قائم الزاوية، إذا كان قياس إحدى الزاويتين الحادتين 35°، فما قياس الزاوية الحادة الأخرى؟", options: ["45°", "55°", "65°", "145°"], correct: 1, exp: "مجموع الزاويتين الحادتين في المثلث القائم 90°، إذن 90° − 35° = 55°" },
+    { id: 9, subject: "الرياضيات", text: "إذا كان متوسط خمسة أعداد يساوي 12، فما مجموع هذه الأعداد الخمسة؟", options: ["17", "24", "48", "60"], correct: 3, exp: "المجموع = المتوسط × العدد = 12 × 5 = 60" },
+    { id: 10, subject: "الرياضيات", text: "مكعب طول حرفه 4 سم. ما حجمه؟", options: ["16 سم³", "48 سم³", "64 سم³", "96 سم³"], correct: 2, exp: "حجم المكعب = 4 × 4 × 4 = 64 سم³" },
+
+    { id: 11, subject: "العلوم", text: "أي عضية في الخلية النباتية تُعد المسؤولة عن تحويل الطاقة الضوئية إلى طاقة كيميائية مخزنة في الغذاء؟", options: ["الميتوكوندريا", "البلاستيدات الخضراء", "النواة", "الفجوة العصارية"], correct: 1, exp: "تقوم البلاستيدات الخضراء بعملية البناء الضوئي" },
+    { id: 12, subject: "العلوم", text: "عند تسخين قضيب فلزي من أحد طرفيه، تنتقل الحرارة إلى الطرف الآخر بشكل رئيسي عن طريق:", options: ["التوصيل الحراري", "الحمل الحراري", "الإشعاع الحراري", "التبخر"], correct: 0, exp: "تنتقل الحرارة في الفلزات الصلبة بالتوصيل الحراري" },
+    { id: 13, subject: "العلوم", text: "ما الغاز الذي يمثل النسبة الأكبر من مكونات الغلاف الجوي للأرض؟", options: ["الأكسجين", "ثاني أكسيد الكربون", "النيتروجين", "الأرجون"], correct: 2, exp: "يشكل غاز النيتروجين حوالي 78% من الغلاف الجوي" },
+    { id: 14, subject: "العلوم", text: "أي من التغيرات الآتية يُعد تغيراً كيميائياً ينتج عنه مادة جديدة بخصائص مختلفة؟", options: ["انصهار الجليد", "ذوبان السكر في الماء", "صدأ مسمار حديد معرض للهواء الرطب", "تقطيع ورقة"], correct: 2, exp: "صدأ الحديد تفاعل كيميائي ينتج عنه أكسيد الحديد" },
+    { id: 15, subject: "العلوم", text: "أي جزء من الجهاز الهضمي يتم فيه امتصاص معظم المواد الغذائية المهضومة ونقلها إلى الدم؟", options: ["المعدة", "الأمعاء الدقيقة", "المريء", "الأمعاء الغليظة"], correct: 1, exp: "تتم عملية الامتصاص الرئيسية في الأمعاء الدقيقة عبر الخملات المعوية" },
+    { id: 16, subject: "العلوم", text: "ما الظاهرة التي تحدث عندما ينحرف الضوء وينكسر عند انتقاله مائلاً بين وسطين شفافين مختلفين كالهواء والماء؟", options: ["الانعكاس المنتظم", "انكسار الضوء", "الامتصاص الحراري", "التبدد المغناطيسي"], correct: 1, exp: "انكسار الضوء هو تغير اتجاه الشعاع الضوئي عند انتقاله بين وسطين شفافين مختلفين" },
+    { id: 17, subject: "العلوم", text: "في السلسلة الغذائية، أي كائن حي يُعد من المحللات؟", options: ["العشب الأخضر", "الأرنب", "الفطريات والبكتيريا المحللة", "الصقر"], correct: 2, exp: "تعمل الفطريات والبكتيريا المحللة على تحليل بقايا الكائنات الميتة وإعادة العناصر للبيئة" },
+    { id: 18, subject: "العلوم", text: "أي جهاز يُستخدم لقياس شدة التيار الكهربائي في الدائرة الكهربائية؟", options: ["الفولتميتر", "الأميتر", "البارومتر", "الثرمومتر"], correct: 1, exp: "يُستخدم الأميتر لقياس شدة التيار الكهربائي" },
+    { id: 19, subject: "العلوم", text: "أي طبقة من طبقات الأرض تقع مباشرة أسفل القشرة الأرضية؟", options: ["اللب الداخلي", "الستار", "اللب الخارجي", "الغلاف الجوي"], correct: 1, exp: "تقع طبقة الستار مباشرة أسفل القشرة الأرضية" },
+    { id: 20, subject: "العلوم", text: "ما العضو المسؤول عن ضخ الدم المؤكسج وغير المؤكسج إلى جميع أنحاء الجسم؟", options: ["الرئتان", "الكبد", "القلب", "الكلية"], correct: 2, exp: "يعمل القلب كمضخة عضلية تدفع الدم في الدورة الدموية" }
+  ];
+
+  var questions = [];
+  var results = [];
+  try {
+    var sq = localStorage.getItem("timss_nablus_q_v2");
+    var sr = localStorage.getItem("timss_nablus_r_v2");
+    questions = sq ? JSON.parse(sq) : initialQuestions;
+    results = sr ? JSON.parse(sr) : [];
+  } catch (e) {
+    questions = initialQuestions;
+    results = [];
+  }
+
+  var quizState = { list: [], answers: [], idx: 0, sec: 0, timer: null, name: "", section: "", school: "", subject: "" };
+
+  function saveAll() {
+    try {
+      localStorage.setItem("timss_nablus_q_v2", JSON.stringify(questions));
+      localStorage.setItem("timss_nablus_r_v2", JSON.stringify(results));
+    } catch (e) {}
+  }
+
+  function switchView(viewId) {
+    var allViews = document.getElementsByClassName("page-view");
+    for (var i = 0; i < allViews.length; i++) {
+      allViews[i].classList.remove("active");
+    }
+    document.getElementById(viewId).classList.add("active");
+    refreshDashboard();
+    window.scrollTo(0, 0);
+  }
+
+  function refreshDashboard() {
+    var mathQ = questions.filter(function(q) { return q.subject === "الرياضيات"; });
+    var sciQ = questions.filter(function(q) { return q.subject === "العلوم"; });
+    document.getElementById("mathCountLabel").textContent = mathQ.length + " سؤال جاهز";
+    document.getElementById("sciCountLabel").textContent = sciQ.length + " سؤال جاهز";
+    document.getElementById("statTotalQ").textContent = questions.length;
+    document.getElementById("statSubmissions").textContent = results.length;
+    document.getElementById("bankTotalLabel").textContent = questions.length;
+
+    var schoolMap = {};
+    for (var i = 0; i < results.length; i++) {
+      schoolMap[results[i].school] = true;
+    }
+    document.getElementById("statSchools").textContent = Object.keys(schoolMap).length;
+
+    var bankBox = document.getElementById("bankListContainer");
+    bankBox.innerHTML = "";
+    questions.forEach(function(q, index) {
+      var row = document.createElement("div");
+      row.style.cssText = "border:1px solid #e2e8f0; border-radius:12px; padding:12px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; gap:10px; background:#fff;";
+      var info = document.createElement("div");
+      var badgeCls = q.subject === "العلوم" ? "badge badge-teal" : "badge";
+      info.innerHTML = "<span class='" + badgeCls + "' style='margin-bottom:4px;'>" + q.subject + " • الصحيح: " + q.options[q.correct] + "</span><div style='font-weight:700;'>" + (index + 1) + ". " + q.text + "</div>";
+      var delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "btn btn-danger";
+      delBtn.textContent = "حذف";
+      delBtn.onclick = function() {
+        questions = questions.filter(function(item) { return item.id !== q.id; });
+        saveAll();
+        refreshDashboard();
+      };
+      row.appendChild(info);
+      row.appendChild(delBtn);
+      bankBox.appendChild(row);
+    });
+
+    var tbody = document.getElementById("resultsTableBody");
+    tbody.innerHTML = "";
+    if (results.length === 0) {
+      tbody.innerHTML = "<tr><td colspan='7' style='text-align:center; color:#64748b;'>لا توجد إجابات طلاب مسجلة بعد.</td></tr>";
+    } else {
+      results.forEach(function(r) {
+        var tr = document.createElement("tr");
+        tr.innerHTML = "<td><strong>" + r.name + "</strong></td><td>" + r.section + "</td><td>" + r.school + "</td><td>" + r.subject + "</td><td>" + r.score + " / " + r.total + "</td><td><strong>" + r.percent + "%</strong></td><td>" + r.time + "</td>";
+        tbody.appendChild(tr);
+      });
+    }
+  }
+
+  function renderQuizQuestion() {
+    var q = quizState.list[quizState.idx];
+    document.getElementById("quizHeaderInfo").textContent = quizState.subject + " • السؤال " + (quizState.idx + 1) + " من " + quizState.list.length;
+    document.getElementById("quizQuestionText").textContent = q.text;
+    var letters = ["أ", "ب", "ج", "د"];
+    var box = document.getElementById("quizOptionsBox");
+    box.innerHTML = "";
+
+    q.options.forEach(function(optText, optIndex) {
+      var item = document.createElement("div");
+      item.className = "option-item" + (quizState.answers[quizState.idx] === optIndex ? " chosen" : "");
+      item.innerHTML = "<span class='opt-badge'>" + letters[optIndex] + "</span><span>" + optText + "</span>";
+      item.onclick = function() {
+        quizState.answers[quizState.idx] = optIndex;
+        renderQuizQuestion();
+      };
+      box.appendChild(item);
+    });
+
+    document.getElementById("btnPrevQ").style.visibility = quizState.idx === 0 ? "hidden" : "visible";
+    document.getElementById("btnNextQ").style.display = quizState.idx === quizState.list.length - 1 ? "none" : "inline-block";
+  }
+
+  function importLinesToBank(rawText, subj) {
+    var lines = rawText.split(/?
+/);
+    var count = 0;
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i].trim();
+      if (!line) continue;
+      var parts = line.split(",");
+      if (parts.length >= 6) {
+        var cNum = parseInt(parts[5].trim(), 10);
+        var cIdx = (cNum >= 1 && cNum <= 4) ? cNum - 1 : 0;
+        questions.push({
+          id: Date.now() + i + Math.floor(Math.random() * 1000),
+          subject: subj,
+          text: parts[0].trim(),
+          options: [parts[1].trim(), parts[2].trim(), parts[3].trim(), parts[4].trim()],
+          correct: cIdx,
+          exp: parts[6] ? parts[6].trim() : ""
+        });
+        count++;
+      }
+    }
+    return count;
+  }
+
+  document.getElementById("btnNavHome").onclick = function() { switchView("viewHome"); };
+  document.getElementById("btnNavStudent").onclick = function() { switchView("viewStudent"); };
+  document.getElementById("btnNavTeacher").onclick = function() { switchView("viewTeacher"); };
+  document.getElementById("btnHeroStudent").onclick = function() { switchView("viewStudent"); };
+  document.getElementById("btnHeroTeacher").onclick = function() { switchView("viewTeacher"); };
+  document.getElementById("btnBackFromStudent").onclick = function() { switchView("viewHome"); };
+  document.getElementById("btnBackFromTeacher").onclick = function() { switchView("viewHome"); };
+  document.getElementById("btnNewTest").onclick = function() { switchView("viewStudent"); };
+  document.getElementById("btnViewTeacherLog").onclick = function() { switchView("viewTeacher"); };
+
+  document.getElementById("btnStartMath").onclick = function() {
+    document.getElementById("inputStSubj").value = "الرياضيات";
+    switchView("viewStudent");
+  };
+
+  document.getElementById("btnStartSci").onclick = function() {
+    document.getElementById("inputStSubj").value = "العلوم";
+    switchView("viewStudent");
+  };
+
+  document.getElementById("btnNavShare").onclick = function() {
+    var link = window.location.href;
+    if (navigator.clipboard) navigator.clipboard.writeText(link);
+    alert("تم نسخ رابط المنصة:
+" + link);
+  };
+
+  document.getElementById("btnBeginQuiz").onclick = function() {
+    var name = document.getElementById("inputStName").value.trim();
+    var sec = document.getElementById("inputStSec").value.trim();
+    var school = document.getElementById("inputStSchool").value.trim();
+    var subj = document.getElementById("inputStSubj").value;
+
+    if (!name || !sec || !school) {
+      alert("يرجى إدخال اسم الطالب والشعبة والمدرسة أولاً.");
+      return;
+    }
+
+    var pool = questions.filter(function(q) { return q.subject === subj; });
+    if (pool.length === 0) {
+      alert("لا توجد أسئلة متاحة في هذه المادة حالياً.");
+      return;
+    }
+
+    quizState = {
+      list: pool,
+      answers: new Array(pool.length),
+      idx: 0,
+      sec: 0,
+      timer: null,
+      name: name,
+      section: sec,
+      school: school,
+      subject: subj
+    };
+
+    if (quizState.timer) clearInterval(quizState.timer);
+    quizState.timer = setInterval(function() {
+      quizState.sec++;
+      var m = String(Math.floor(quizState.sec / 60)).padStart(2, "0");
+      var s = String(quizState.sec % 60).padStart(2, "0");
+      document.getElementById("quizTimer").textContent = m + ":" + s;
+    }, 1000);
+
+    document.getElementById("quizTimer").textContent = "00:00";
+    switchView("viewQuiz");
+    renderQuizQuestion();
+  };
+
+  document.getElementById("btnPrevQ").onclick = function() {
+    if (quizState.idx > 0) {
+      quizState.idx--;
+      renderQuizQuestion();
+    }
+  };
+
+  document.getElementById("btnNextQ").onclick = function() {
+    if (quizState.idx < quizState.list.length - 1) {
+      quizState.idx++;
+      renderQuizQuestion();
+    }
+  };
+
+  document.getElementById("btnSubmitQuiz").onclick = function() {
+    if (quizState.timer) clearInterval(quizState.timer);
+    var score = 0;
+    var reviewHTML = "";
+
+    quizState.list.forEach(function(q, i) {
+      var userPick = quizState.answers[i];
+      var isRight = userPick === q.correct;
+      if (isRight) score++;
+      var pickText = userPick !== undefined ? q.options[userPick] : "لم تتم الإجابة";
+      reviewHTML += "<div style='border:1px solid #e2e8f0; border-right:5px solid " + (isRight ? "#10b981" : "#ef4444") + "; border-radius:10px; padding:12px; margin-bottom:10px; background:#fff;'>";
+      reviewHTML += "<div style='font-weight:700;'>" + (i + 1) + ". " + q.text + "</div>";
+      reviewHTML += "<div>إجابتك: <strong>" + pickText + "</strong> " + (isRight ? "✅" : "❌") + "</div>";
+      if (!isRight) reviewHTML += "<div style='color:#059669;'>الإجابة الصحيحة: <strong>" + q.options[q.correct] + "</strong></div>";
+      if (q.exp) reviewHTML += "<div style='color:#64748b; font-size:0.88rem;'>الشرح: " + q.exp + "</div>";
+      reviewHTML += "</div>";
+    });
+
+    var total = quizState.list.length;
+    var percent = Math.round((score / total) * 100);
+    var timeText = document.getElementById("quizTimer").textContent;
+
+    results.unshift({
+      name: quizState.name,
+      section: quizState.section,
+      school: quizState.school,
+      subject: quizState.subject,
+      score: score,
+      total: total,
+      percent: percent,
+      time: timeText
+    });
+    saveAll();
+
+    document.getElementById("resStudentMeta").textContent = quizState.name + " • الشعبة: " + quizState.section + " • المدرسة: " + quizState.school;
+    document.getElementById("resScoreBig").textContent = score + " / " + total + " (" + percent + "%)";
+    document.getElementById("resReviewList").innerHTML = reviewHTML;
+    switchView("viewResult");
+  };
+
+  document.getElementById("btnAddQuestion").onclick = function() {
+    var subj = document.getElementById("tSubj").value;
+    var text = document.getElementById("tText").value.trim();
+    var o0 = document.getElementById("tOpt0").value.trim();
+    var o1 = document.getElementById("tOpt1").value.trim();
+    var o2 = document.getElementById("tOpt2").value.trim();
+    var o3 = document.getElementById("tOpt3").value.trim();
+    var corr = parseInt(document.getElementById("tCorr").value, 10);
+    var exp = document.getElementById("tExp").value.trim();
+
+    if (!text || !o0 || !o1 || !o2 || !o3) {
+      alert("يرجى كتابة نص السؤال والخيارات الأربعة.");
+      return;
+    }
+
+    questions.push({ id: Date.now(), subject: subj, text: text, options: [o0, o1, o2, o3], correct: corr, exp: exp });
+    saveAll();
+    refreshDashboard();
+
+    document.getElementById("tText").value = "";
+    document.getElementById("tOpt0").value = "";
+    document.getElementById("tOpt1").value = "";
+    document.getElementById("tOpt2").value = "";
+    document.getElementById("tOpt3").value = "";
+    document.getElementById("tExp").value = "";
+    alert("تمت إضافة السؤال إلى بنك الأسئلة بنجاح!");
+  };
+
+  document.getElementById("tBulkFile").onchange = function(e) {
+    var file = e.target.files && e.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(ev) {
+      document.getElementById("tBulkText").value = ev.target.result || "";
+    };
+    reader.readAsText(file, "UTF-8");
+  };
+
+  document.getElementById("btnImportBulk").onclick = function() {
+    var raw = document.getElementById("tBulkText").value.trim();
+    var subj = document.getElementById("tBulkSubj").value;
+    if (!raw) {
+      alert("يرجى اختيار ملف أو لصق الأسئلة أولاً.");
+      return;
+    }
+    var count = importLinesToBank(raw, subj);
+    if (count > 0) {
+      saveAll();
+      refreshDashboard();
+      document.getElementById("tBulkText").value = "";
+      document.getElementById("tBulkFile").value = "";
+      alert("تم استيراد " + count + " سؤال بنجاح!");
+    } else {
+      alert("تأكدي من فصل السؤال والخيارات بفاصلة (,).");
+    }
+  };
+
+  document.getElementById("btnExportCSV").onclick = function() {
+    if (results.length === 0) {
+      alert("لا توجد نتائج لتصديرها حالياً.");
+      return;
+    }
+    var csv = "﻿اسم الطالب,الشعبة,المدرسة,المادة,الدرجة,المجموع,النسبة,الوقت
+";
+    results.forEach(function(r) {
+      csv += '"' + r.name + '","' + r.section + '","' + r.school + '","' + r.subject + '",' + r.score + ',' + r.total + ',' + r.percent + '%,' + r.time + "
+";
+    });
+    var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "نتائج_TIMSS_نابلس.csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  };
+
+  refreshDashboard();
+};
+</script>
+</body>
+</html>
