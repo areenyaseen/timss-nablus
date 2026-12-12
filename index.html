@@ -526,7 +526,8 @@ window.onload = function() {
   }
 
   function importLinesToBank(rawText, subj) {
-    var lines = rawText.split(/?
+    var lines = rawText.split(/
+?
 /);
     var count = 0;
     for (var i = 0; i < lines.length; i++) {
